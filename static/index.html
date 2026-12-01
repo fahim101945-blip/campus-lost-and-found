@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search campus lost and found reports or report an item to your campus.">
+  <title>Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script><script src="/ultimate.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#reports">Skip to reports</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Campus Lost and Found home"><span class="brand-mark" aria-hidden="true">⌕</span>Campus Lost &amp; Found</a>
+      <nav aria-label="Main navigation"><button class="plain" id="theme" type="button">◐ Theme</button><button class="plain" id="dashboard" type="button">Dashboard / alerts</button>
+        <button class="plain" id="u-messages">Messages</button><button class="plain" id="u-profile">Profile</button><button class="plain" id="u-collection">Collection</button><a href="#reports" id="browse-link">Browse items</a>
+        <button class="plain" id="my-reports" type="button">My Reports</button>
+        <button class="outline compact" id="account-button" type="button">Student sign-in</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="eyebrow">CAMPUS PROPERTY NETWORK</span><h1 id="page-title">Lost something<br class="hero-break"> on campus?</h1>
+        <p>Find a missing item or let your campus know what you’ve found.</p>
+        <div class="actions">
+          <a class="button primary" href="#reports" id="hero-browse">Browse items <span aria-hidden="true">↓</span></a>
+          <button class="outline" id="new-report" type="button">+ Report an item</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="/hero.webp" alt="Headphones, a folded umbrella and a campus lanyard on a pale green desk">
+        <button class="motion" id="motion-button" type="button" aria-pressed="false">Pause animation</button>
+      </div>
+    </section>
+    <section class="wrap"><h2>Recovery analytics</h2><p>Live report and claim totals · Illustrative starting records</p><div id="analytics-chart"></div><div id="advanced-analytics" class="advanced"></div></section><section class="wrap metrics" aria-label="Live statistics" id="metrics"></section><section class="wrap board" id="reports" aria-labelledby="reports-heading">
+      <div class="board-heading">
+        <div>
+          <h2 id="reports-heading">Item reports</h2>
+          <p id="board-intro">Search by item name, location or description.</p>
+        </div>
+        <button class="outline compact" type="button" id="board-action">+ Report an item</button>
+      </div>
+      <form class="search" id="search-form" role="search">
+        <div class="search-row">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="query">Search by item name</label>
+            <input id="query" name="q" type="search" maxlength="80" placeholder="Search for headphones, umbrella, keys…">
+          </div>
+          <button class="primary" type="submit">Search</button>
+        </div>
+        <div class="filter-row">
+          <fieldset class="types">
+            <legend class="sr-only">Report type</legend>
+            <label><input type="radio" name="kind" value="" checked><span>All</span></label>
+            <label><input type="radio" name="kind" value="Lost"><span>Lost</span></label>
+            <label><input type="radio" name="kind" value="Found"><span>Found</span></label>
+          </fieldset>
+          <div class="filter-category">
+            <label class="sr-only" for="filter-category">Filter by category</label>
+            <select id="filter-category" name="category">
+              <option value="">All categories</option><option>Accessories</option><option>Bags</option>
+              <option>Clothing</option><option>Electronics</option><option>Keys</option><option>Other</option>
+            </select>
+          </div>
+          <select id="status-filter" aria-label="Status"><option value="">All statuses</option><option>Open</option><option>Resolved</option></select><button class="plain compact" id="clear" type="button" hidden>Clear filters</button>
+        </div>
+      </form>
+      <p id="results-status" class="status" role="status">Loading reports…</p>
+      <ul id="results" class="item-list"></ul>
+    </section>
+  <section class="wrap help"><h2>Help centre</h2><details><summary>How do I report an item?</summary>Sign in, choose Report an item and add its details and an optional photo.</details><details><summary>How do I claim an item?</summary>Open a found item and provide private ownership evidence. The reporter or administrator reviews it. Approval should follow physical return.</details><details><summary>How are matches suggested?</summary>Open reports of the opposite type are compared by category and shared title words. Always verify ownership yourself.</details></section></main>
+  <section class="wrap help" id="reviews"><h2>Community feedback</h2><div id="review-list"></div><form id="review-form"><label>Rating <select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label>Your review<textarea name="comment" minlength="5" maxlength="500" required></textarea></label><button class="primary" type="submit">Submit review</button><p id="review-status" role="status"></p></form></section><footer class="site-footer"><div class="wrap"><a class="brand" href="#top">Campus Lost &amp; Found</a><span>Campus lost property and recovery</span></div></footer>
+
+  <dialog id="login-dialog" aria-labelledby="login-heading">
+    <div class="dialog-top"><h2 id="login-heading">Student sign-in</h2><button class="close" type="button" data-close aria-label="Close sign-in">×</button></div>
+    <p>Sign in to submit reports and manage your items.</p>
+    <form id="login-form">
+      <label for="student-id">Student ID</label>
+      <input id="student-id" name="student_id" required maxlength="24" autocapitalize="characters" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required maxlength="80" autocomplete="current-password">
+      <button class="plain" id="show-password" type="button">Show password</button><button class="primary" type="submit">Sign in</button>
+      <p id="login-status" class="form-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="account-dialog" aria-labelledby="account-heading">
+    <div class="dialog-top"><h2 id="account-heading">Your account</h2><button class="close" type="button" data-close aria-label="Close account">×</button></div>
+    <p id="account-summary"></p>
+    <button class="outline" type="button" id="sign-out">Sign out</button>
+    <p id="account-status" class="form-status" role="status"></p>
+  </dialog>
+
+  <dialog id="report-dialog" aria-labelledby="form-heading">
+    <div class="dialog-top"><h2 id="form-heading">Report an item</h2><button class="close" type="button" data-close aria-label="Close report form">×</button></div>
+    <p>Leave out names, phone numbers, faces and student ID details.</p>
+    <form id="report-form">
+      <div class="form-row">
+        <div><label for="kind">Report type</label><select id="kind" name="kind" required><option>Lost</option><option>Found</option></select></div>
+        <div><label for="category">Category</label><select id="category" name="category" required>
+          <option value="">Select a category</option><option>Accessories</option><option>Bags</option><option>Clothing</option>
+          <option>Electronics</option><option>Keys</option><option>Other</option></select></div>
+      </div>
+      <label for="title">Item name</label>
+      <input id="title" name="title" required maxlength="80" placeholder="e.g. Black umbrella">
+      <label for="location">Campus location</label>
+      <input id="location" name="location" required maxlength="100" placeholder="e.g. Level 2 library">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" required maxlength="400" rows="3"></textarea>
+      <label for="photo">Item photo <span class="optional">Optional</span></label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+      <small id="photo-help">JPEG, PNG or WebP, up to 2 MB. Photos appear on the item board.</small>
+      <div id="preview-wrap" class="preview-wrap" hidden>
+        <img id="photo-preview" alt="Preview of the selected item photo">
+        <button class="plain compact" type="button" id="remove-photo">Remove photo</button>
+      </div>
+      <button class="primary" type="submit">Submit report</button>
+      <p id="form-status" class="form-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top"><h2 id="detail-title"></h2><button class="close" type="button" data-close aria-label="Close item details">×</button></div>
+    <div id="detail-content"></div>
+    <p id="detail-status" class="form-status" role="status"></p>
+  </dialog>
+<dialog id="dash-dialog"><div class="dialog-top"><h2>Dashboard</h2><button class="close" id="dash-close" type="button">×</button></div><div id="dash-content"></div></dialog><dialog id="ultimate-dialog"><div class="dialog-top"><h2 id="ultimate-title"></h2><button id="ultimate-close" class="close">×</button></div><div id="ultimate-content"></div></dialog></body>
+</html>

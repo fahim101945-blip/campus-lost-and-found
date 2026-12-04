@@ -55,3 +55,9 @@ The prototype and hero artwork were created with AI assistance. Before submittin
 
 ## Ultimate edition
 Run `python app.py` as before. Private messages are local inbox messages (refresh to see updates). Timeline dates are recorded for new events; older history is incomplete. Collection passes are issued by the report owner/admin before physical handover; the claimant displays a QR or shares its code, which the owner/admin enters to confirm collection. CSV opens in Excel; print to PDF prints the current board. Profile photos accept JPEG. QR library is bundled with its license. This remains a local coursework application, not a production deployment. Starting item records are illustrative. Reviews are submitted by signed-in users and show their account name, optional avatar and submission date.
+
+## Local test results
+
+- Startup passed: `python app.py` served the homepage at `http://127.0.0.1:8000` in Microsoft Edge on Windows.
+- Search passed: searching for `umbrella` returned one matching report, **Black Umbrella**.
+- Known issue: some existing **Silver key ring** reports show a broken image.

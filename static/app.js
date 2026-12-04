@@ -126,7 +126,8 @@ function render(query) {
   const filters = new FormData(searchForm);
   const kind = filters.get("kind");
   const category = filters.get("category");
-  find("#clear").hidden = !query && !kind && !category;
+  const status = find("#status-filter").value;
+  find("#clear").hidden = !query && !kind && !category && !status;
   const visible = reports.filter((report) =>
     (!find("#status-filter").value || report.status === find("#status-filter").value) && (!mine || report.owned) && (!kind || report.kind === kind) && (!category || report.category === category)
   );
@@ -134,10 +135,12 @@ function render(query) {
   let summary;
   if (visible.length) {
     summary = visible.length === 1 ? "1 report" : `${visible.length} reports`;
-  } else if (mine && !query && !kind && !category) {
+  } else if (mine && !query && !kind && !category && !status) {
     summary = "You have no reports yet.";
   } else {
-    summary = query || kind || category ? "No matching reports." : "No reports have been submitted.";
+    summary = query || kind || category || status
+      ? "No reports match your search. Try a different word, or select Clear filters to see all reports."
+      : "No reports have been submitted.";
   }
   resultStatus.textContent = [boardMessage, summary].filter(Boolean).join(" ");
 }

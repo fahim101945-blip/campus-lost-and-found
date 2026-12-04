@@ -206,6 +206,12 @@ def application(environ, start_response):
     def reply(status, body, **kwargs):
         return response(start_response, status, body, **kwargs)
 
+    if method == "GET" and path.startswith("/item-images/"):
+        name = path.removeprefix("/item-images/")
+        if name.endswith(".png") and name[:-4].replace("-", "").isalnum():
+            asset = ROOT / "static" / "item-images" / name
+            if asset.is_file():
+                return reply("200 OK", asset.read_bytes(), content_type="image/png")
     if method == "GET" and path in ASSETS:
         filename, content_type = ASSETS[path]
         return reply("200 OK", (ROOT / "static" / filename).read_bytes(), content_type=content_type)

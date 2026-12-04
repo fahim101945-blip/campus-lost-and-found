@@ -86,20 +86,29 @@ function badges(report) {
   return group;
 }
 
+const illustratedItems = new Set([
+  "black-umbrella", "blue-headphones", "silver-keyring", "wristwatch",
+  "phone-charger", "laptop-bag", "water-bottle", "usb-drive", "black-scarf",
+  "student-notebook", "grey-hoodie", "wireless-mouse", "travel-card-holder",
+  "canvas-tote", "house-keys"
+]);
+
 function media(report) {
-  if (report.photo_url) {
-    const image = element("img", "", "item-media");
-    image.src = report.photo_url;
-    image.alt = report.title;
-    image.loading = "lazy";
-    return image;
-  }
-  const placeholder = element("div", "", "item-media placeholder");
-  placeholder.dataset.category = report.category;
-  const symbol = element("span", categorySymbols[report.category] || "＋", "category-symbol");
-  symbol.setAttribute("aria-hidden", "true");
-  placeholder.append(symbol, element("span", report.category, "placeholder-label"));
-  return placeholder;
+  let key = report.title.toLowerCase().trim().replace(/\s+/g, "-");
+  if (key === "silver-key-ring") key = "silver-keyring";
+  if (!illustratedItems.has(key)) key = report.category.toLowerCase();
+  const fallback = `/item-images/${key}.png`;
+  const image = element("img", "", "item-media");
+  image.alt = report.photo_url ? report.title : `Illustrative image of ${report.title}`;
+  image.loading = "lazy";
+  image.addEventListener("error", () => {
+    if (image.getAttribute("src") !== fallback) {
+      image.alt = `Illustrative image of ${report.title}`;
+      image.src = fallback;
+    }
+  });
+  image.src = report.photo_url || fallback;
+  return image;
 }
 
 function dateLabel(timestamp) {

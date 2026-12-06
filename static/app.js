@@ -139,7 +139,11 @@ function render(query) {
   find("#clear").hidden = !query && !kind && !category && !status;
   const visible = reports.filter((report) =>
     (!find("#status-filter").value || report.status === find("#status-filter").value) && (!mine || report.owned) && (!kind || report.kind === kind) && (!category || report.category === category)
-  );
+  ); 
+  const order = find("#sort-order").value;
+  if (order === "oldest") visible.sort((a, b) => a.id - b.id);
+  else if (order === "az") visible.sort((a, b) => a.title.localeCompare(b.title));
+  else visible.sort((a, b) => b.id - a.id);
   results.replaceChildren(...visible.map(card));
   let summary;
   if (visible.length) {
@@ -397,7 +401,8 @@ applyTheme(localStorage.getItem('campus-theme')==='dark');theme.onclick=()=>appl
 find('#show-password').onclick=()=>{const p=find('#password');p.type=p.type==='password'?'text':'password';find('#show-password').textContent=p.type==='password'?'Show password':'Hide password';};
 async function metrics(){try{const d=await request('/api/overview');find('#metrics').replaceChildren(...[['total','Total reports'],['lost','Open lost items'],['found','Open found items'],['returned','Returned / resolved'],['pending','Pending claims'],['rejected','Rejected claims']].map(([k,label])=>{const n=element('div','','metric');n.append(element('strong',String(d[k])),element('span',label));return n;}));const chart=find('#analytics-chart');chart.replaceChildren();for(const [label,value] of [['Open lost',d.lost],['Open found',d.found],['Resolved',d.returned]]){const line=element('div','','analytic-line');const bar=document.createElement('progress');bar.max=Math.max(1,d.total);bar.value=value;line.append(element('span',label+' · '+value),bar);chart.append(line);}}catch{}}
 const oldRefresh=refresh;refresh=async function(){await oldRefresh();await metrics();};metrics();
-find('#status-filter').onchange=()=>render(find('#query').value.trim());
+find('#status-filter').onchange=()=>render(find('#query').value.trim()); 
+find('#sort-order').onchange=()=>render(find('#query').value.trim());
 const oldDetails=showDetails;showDetails=async function(report){oldDetails(report);const area=find('#detail-content');const actions=element('div','','detail-actions');area.append(actions);const btn=(label,fn)=>{const b=element('button',label,'outline');b.type='button';b.onclick=async()=>{try{await fn();}catch(e){find('#detail-status').textContent=e.message;}};actions.append(b);};
 if(report.kind==='Found'&&report.status==='Open'&&!report.owned)btn('Claim this item',async()=>{if(!student){detailsDialog.close();loginThen(()=>showDetails(report));return;}const note=prompt('Private ownership evidence (10–500 characters). Do not include sensitive information.');if(note===null)return;await request('/api/reports/'+report.id+'/claim',jsonRequest('POST',{note}));find('#detail-status').textContent='Claim submitted. Check your dashboard for updates.';});
 if(report.owned||student?.student_id==='FAHIM01'){btn('Edit details',async()=>{const d={};for(const k of ['title','location','description']){d[k]=prompt('Edit '+k,report[k]);if(d[k]===null)return;}await request('/api/reports/'+report.id,jsonRequest('PUT',d));detailsDialog.close();await refresh();});btn('Delete report',async()=>{if(!confirm('Permanently delete this report?'))return;await request('/api/reports/'+report.id,{method:'DELETE'});detailsDialog.close();await refresh();});}

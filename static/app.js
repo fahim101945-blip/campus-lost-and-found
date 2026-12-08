@@ -80,9 +80,24 @@ function badge(label) {
   return element("span", label, "badge " + label.toLowerCase());
 }
 
+function ageInDays(timestamp) {
+  const date = new Date(timestamp.replace(" ", "T") + "Z");
+  return Math.floor((Date.now() - date.getTime()) / 86400000);
+}
+
+function ageLabel(timestamp) {
+  const days = ageInDays(timestamp);
+  if (Number.isNaN(days)) return "";
+  if (days <= 0) return "Reported today";
+  return days === 1 ? "Reported 1 day ago" : `Reported ${days} days ago`;
+}
+
 function badges(report) {
   const group = element("div", "", "badges");
-  group.append(badge(report.kind), badge(report.status));
+  group.append(badge(report.kind), badge(report.status)); 
+    if (report.status === "Open" && ageInDays(report.created_at) >= 30) {
+    group.append(element("span", "Unclaimed 30+ days", "badge old"));
+  }
   return group;
 }
 
@@ -126,7 +141,7 @@ function card(report) {
   details.setAttribute("aria-label", "View details for " + report.title);
   details.addEventListener("click", () => showDetails(report));
   body.append(badges(report), element("h3", report.title),
-    element("p", `${report.location} · ${dateLabel(report.created_at)}`, "meta"), details);
+    element("p", `${report.location} · ${dateLabel(report.created_at)}`, "meta"),  element("p", ageLabel(report.created_at), "meta"), details);
   item.append(media(report), body);
   return item;
 }

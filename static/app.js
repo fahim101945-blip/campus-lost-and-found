@@ -143,6 +143,7 @@ function card(report) {
   body.append(badges(report), element("h3", report.title),
     element("p", `${report.location} · ${dateLabel(report.created_at)}`, "meta"),  element("p", ageLabel(report.created_at), "meta"), details);
   item.append(media(report), body);
+  if (report.held_at) details.before(element("p", report.held_at === "With the finder" ? "Kept by the finder. Claim this item to arrange a handover." : "Collect from: " + report.held_at, "meta"));
   return item;
 }
 

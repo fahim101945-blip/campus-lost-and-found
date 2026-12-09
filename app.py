@@ -34,7 +34,7 @@ MAX_PHOTO = 2 * 1024 * 1024
 MAX_JSON = 4 * ((MAX_PHOTO + 2) // 3) + 8192
 REPORT_FIELDS = """
     id, title, kind, category, location, description, status, created_at,
-    owner_id, photo IS NOT NULL AS has_photo
+    owner_id, photo IS NOT NULL AS has_photo, held_at
 """
 
 
@@ -68,7 +68,7 @@ def initialise():
             )
         """)
         columns = {row["name"] for row in db.execute("PRAGMA table_info(reports)")}
-        for name, definition in (("owner_id", "TEXT"), ("photo", "BLOB")):
+        for name, definition in (("owner_id", "TEXT"), ("photo", "BLOB"), ("held_at", "TEXT")):
             if name not in columns:
                 db.execute(f"ALTER TABLE reports ADD COLUMN {name} {definition}")
         db.execute("""
@@ -141,12 +141,17 @@ def create_report(data, student):
         raise ValueError("Choose a valid report type and category.") 
     if fields["location"] not in LOCATIONS:
         raise ValueError("Choose a campus location from the list.")
+    held_at = data.get("held_at") or None
+    if kind == "Lost":
+        held_at = None
+    elif held_at not in ("Reception", "Security desk", "Library desk", "With the finder"):
+        raise ValueError("Choose where the found item is now.")
     photo = read_photo(data.get("photo"))
     with connect() as db:
         result = db.execute("""
-            INSERT INTO reports (title, kind, category, location, description, owner_id, photo)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (fields["title"], kind, category, fields["location"], fields["description"], student, photo))
+            INSERT INTO reports (title, kind, category, location, description, owner_id, photo, held_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (fields["title"], kind, category, fields["location"], fields["description"], student, photo, held_at))
         log(db, student, "Created report: " + fields["title"])
         row = db.execute(f"SELECT {REPORT_FIELDS} FROM reports WHERE id = ?", (result.lastrowid,)).fetchone()
     return public_report(row, student)

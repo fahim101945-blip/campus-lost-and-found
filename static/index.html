@@ -66,7 +66,7 @@
               <option>Clothing</option><option>Electronics</option><option>Keys</option><option>Other</option>
             </select>
           </div>
-          <select id="status-filter" aria-label="Status"><option value="">All statuses</option><option>Open</option><option>Resolved</option></select> <select id="sort-order" aria-label="Sort reports"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">A–Z</option></select><button class="plain compact" id="clear" type="button" hidden>Clear filters</button>
+          <select id="status-filter" aria-label="Status"><option value="">All statuses</option><option>Open</option><option>Resolved</option></select> <select id="sort-order" aria-label="Sort reports"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">A–Z</option></select><select id="location-filter" aria-label="Filter by location"><option value="">All locations</option><option>Library</option><option>Cafeteria</option><option>Main entrance</option><option>Lecture block</option><option>Sports hall</option><option>Student union</option><option>Car park</option><option>Other</option></select><button class="plain compact" id="clear" type="button" hidden>Clear filters</button>
         </div>
       </form>
       <p id="results-status" class="status" role="status">Loading reports…</p>
@@ -108,7 +108,7 @@
       <label for="title">Item name</label>
       <input id="title" name="title" required maxlength="80" placeholder="e.g. Black umbrella">
       <label for="location">Campus location</label>
-      <input id="location" name="location" required maxlength="100" placeholder="e.g. Level 2 library">
+      <select id="location" name="location" required><option value="">Select a location</option><option>Library</option><option>Cafeteria</option><option>Main entrance</option><option>Lecture block</option><option>Sports hall</option><option>Student union</option><option>Car park</option><option>Other</option></select>
       <label for="description">Description</label>
       <textarea id="description" name="description" required maxlength="400" rows="3"></textarea>
       <label for="photo">Item photo <span class="optional">Optional</span></label>

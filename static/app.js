@@ -151,9 +151,10 @@ function render(query) {
   const kind = filters.get("kind");
   const category = filters.get("category");
   const status = find("#status-filter").value;
-  find("#clear").hidden = !query && !kind && !category && !status;
+  const place = find("#location-filter").value;
+  find("#clear").hidden = !query && !kind && !category && !status && !place;
   const visible = reports.filter((report) =>
-    (!find("#status-filter").value || report.status === find("#status-filter").value) && (!mine || report.owned) && (!kind || report.kind === kind) && (!category || report.category === category)
+    (!find("#status-filter").value || report.status === find("#status-filter").value) && (!mine || report.owned) && (!kind || report.kind === kind) && (!category || report.category === category) && (!place || report.location.toLowerCase().includes(place.toLowerCase()))
   ); 
   const order = find("#sort-order").value;
   if (order === "oldest") visible.sort((a, b) => a.id - b.id);
@@ -163,10 +164,10 @@ function render(query) {
   let summary;
   if (visible.length) {
     summary = visible.length === 1 ? "1 report" : `${visible.length} reports`;
-  } else if (mine && !query && !kind && !category && !status) {
+  } else if (mine && !query && !kind && !category && !status && !place) {
     summary = "You have no reports yet.";
   } else {
-    summary = query || kind || category || status
+    summary = query || kind || category || status || place
       ? "No reports match your search. Try a different word, or select Clear filters to see all reports."
       : "No reports have been submitted.";
   }
@@ -418,6 +419,7 @@ async function metrics(){try{const d=await request('/api/overview');find('#metri
 const oldRefresh=refresh;refresh=async function(){await oldRefresh();await metrics();};metrics();
 find('#status-filter').onchange=()=>render(find('#query').value.trim()); 
 find('#sort-order').onchange=()=>render(find('#query').value.trim());
+find('#location-filter').onchange=()=>render(find('#query').value.trim());
 const oldDetails=showDetails;showDetails=async function(report){oldDetails(report);const area=find('#detail-content');const actions=element('div','','detail-actions');area.append(actions);const btn=(label,fn)=>{const b=element('button',label,'outline');b.type='button';b.onclick=async()=>{try{await fn();}catch(e){find('#detail-status').textContent=e.message;}};actions.append(b);};
 if(report.kind==='Found'&&report.status==='Open'&&!report.owned)btn('Claim this item',async()=>{if(!student){detailsDialog.close();loginThen(()=>showDetails(report));return;}const note=prompt('Private ownership evidence (10–500 characters). Do not include sensitive information.');if(note===null)return;await request('/api/reports/'+report.id+'/claim',jsonRequest('POST',{note}));find('#detail-status').textContent='Claim submitted. Check your dashboard for updates.';});
 if(report.owned||student?.student_id==='FAHIM01'){btn('Edit details',async()=>{const d={};for(const k of ['title','location','description']){d[k]=prompt('Edit '+k,report[k]);if(d[k]===null)return;}await request('/api/reports/'+report.id,jsonRequest('PUT',d));detailsDialog.close();await refresh();});btn('Delete report',async()=>{if(!confirm('Permanently delete this report?'))return;await request('/api/reports/'+report.id,{method:'DELETE'});detailsDialog.close();await refresh();});}

@@ -23,6 +23,7 @@ ASSETS = {
     "/hero.webp": ("hero.webp", "image/webp"),
 }
 CATEGORIES = ("Accessories", "Bags", "Clothing", "Electronics", "Keys", "Other")
+LOCATIONS = ("Library", "Cafeteria", "Main entrance", "Lecture block", "Sports hall", "Student union", "Car park", "Other")
 TEAM_ACCOUNTS = {
     "FAHIM01": ("Fahim", "CampusFahim41!"),
     "FAHIMUL02": ("Fahimul", "CampusFahimul62!"),
@@ -137,7 +138,9 @@ def create_report(data, student):
 
     kind, category = data.get("kind"), data.get("category")
     if kind not in ("Lost", "Found") or category not in CATEGORIES:
-        raise ValueError("Choose a valid report type and category.")
+        raise ValueError("Choose a valid report type and category.") 
+    if fields["location"] not in LOCATIONS:
+        raise ValueError("Choose a campus location from the list.")
     photo = read_photo(data.get("photo"))
     with connect() as db:
         result = db.execute("""

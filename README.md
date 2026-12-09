@@ -61,3 +61,6 @@ Run `python app.py` as before. Private messages are local inbox messages (refres
 - Startup passed: `python app.py` served the homepage at `http://127.0.0.1:8000` in Microsoft Edge on Windows.
 - Search passed: searching for `umbrella` returned one matching report, **Black Umbrella**.
 - Known issue: some existing **Silver key ring** reports show a broken image.
+## Premium design update
+
+The interface now uses a navy and gold glass theme (`static/premium.css` and `static/premium.js`, loaded after the original files). The large hero box tilts with the mouse, sections fade in on scroll, and item cards use library-style photos from `static/item-images/*.jpg`. Animations stop for users who turn on reduced motion. No database changes are needed.

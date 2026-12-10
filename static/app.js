@@ -68,7 +68,7 @@ function showBoard(privateView) {
   mine = privateView;
   boardMessage = "";
   searchForm.reset();
-  find("#reports-heading").textContent = mine ? "My Reports" : "Item reports";
+  find("#reports-heading").textContent = mine ? "My Reports" : "Recent reports";
   find("#board-intro").textContent = mine
     ? "View and resolve the reports you submitted."
     : "Search by item name, location or description.";
@@ -112,7 +112,7 @@ function media(report) {
   let key = report.title.toLowerCase().trim().replace(/\s+/g, "-");
   if (key === "silver-key-ring") key = "silver-keyring";
   if (!illustratedItems.has(key)) key = report.category.toLowerCase();
-  const fallback = `/item-images/${key}.png`;
+  const fallback = `/item-images/${key}.jpg`;
   const image = element("img", "", "item-media");
   image.alt = report.photo_url ? report.title : `Illustrative image of ${report.title}`;
   image.loading = "lazy";
@@ -141,8 +141,12 @@ function card(report) {
   details.setAttribute("aria-label", "View details for " + report.title);
   details.addEventListener("click", () => showDetails(report));
   body.append(badges(report), element("h3", report.title),
-    element("p", `${report.location} · ${dateLabel(report.created_at)}`, "meta"),  element("p", ageLabel(report.created_at), "meta"), details);
-  item.append(media(report), body);
+    element("p", `${report.location} · ${dateLabel(report.created_at)}`, "meta place"),  element("p", ageLabel(report.created_at), "meta"), details);
+  const frame = element("div", "", "media-frame");
+  const pill = element("span", report.kind, "kind-pill " + report.kind.toLowerCase());
+  pill.setAttribute("aria-hidden", "true");
+  frame.append(media(report), pill);
+  item.append(frame, body);
   if (report.held_at) details.before(element("p", report.held_at === "With the finder" ? "Kept by the finder. Claim this item to arrange a handover." : "Collect from: " + report.held_at, "meta"));
   return item;
 }

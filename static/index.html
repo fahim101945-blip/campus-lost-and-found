@@ -6,13 +6,15 @@
   <meta name="description" content="Search campus lost and found reports or report an item to your campus.">
   <title>Campus Lost &amp; Found</title>
   <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script><script src="/ultimate.js" defer></script>
+  <link rel="stylesheet" href="/premium.css">
+  <script src="/app.js" defer></script><script src="/ultimate.js" defer></script><script src="/premium.js" defer></script>
 </head>
-<body>
+<body class="premium">
   <a class="skip" href="#reports">Skip to reports</a>
+  <div class="glow-cursor" aria-hidden="true"></div>
   <header class="site-header" id="top">
-    <div class="wrap header-row">
-      <a class="brand" href="#top" aria-label="Campus Lost and Found home"><span class="brand-mark" aria-hidden="true">⌕</span>Campus Lost &amp; Found</a>
+    <div class="wrap header-row glass">
+      <a class="brand" href="#top" aria-label="Campus Lost and Found home"><span class="brand-mark"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3 4 9.5V12h24V9.5Z" fill="currentColor"/><circle cx="16" cy="4" r="1.6" fill="currentColor"/><path d="M6 14h3v10H6zm5.5 0h3v10h-3zm6 0h3v10h-3zm5.5 0h3v10h-3zM4 26h24v3H4z" fill="currentColor"/></svg></span><span class="brand-divider" aria-hidden="true"></span>Campus Lost &amp; Found</a>
       <nav aria-label="Main navigation"><button class="plain" id="theme" type="button">◐ Theme</button><button class="plain" id="dashboard" type="button">Dashboard / alerts</button>
         <button class="plain" id="u-messages">Messages</button><button class="plain" id="u-profile">Profile</button><button class="plain" id="u-collection">Collection</button><a href="#reports" id="browse-link">Browse items</a>
         <button class="plain" id="my-reports" type="button">My Reports</button>
@@ -21,24 +23,55 @@
     </div>
   </header>
   <main>
-    <section class="wrap hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <span class="eyebrow">CAMPUS PROPERTY NETWORK</span><h1 id="page-title">Lost something<br class="hero-break"> on campus?</h1>
-        <p>Find a missing item or let your campus know what you’ve found.</p>
-        <div class="actions">
-          <a class="button primary" href="#reports" id="hero-browse">Browse items <span aria-hidden="true">↓</span></a>
-          <button class="outline" id="new-report" type="button">+ Report an item</button>
+    <section class="hero-stage" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <svg class="ribbons" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="rg1" x1="0" x2="1"><stop offset="0" stop-color="#f5c451" stop-opacity="0"/><stop offset=".55" stop-color="#ffd977" stop-opacity=".9"/><stop offset="1" stop-color="#7fb4ff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#7fb4ff" stop-opacity="0"/><stop offset=".5" stop-color="#a9c8ff" stop-opacity=".7"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <g filter="url(#soft)" fill="none" stroke-linecap="round">
+          <path class="rib r1" d="M-60 640C260 600 470 420 760 430S1180 640 1500 520" stroke="url(#rg1)" stroke-width="2.4"/>
+          <path class="rib r2" d="M-60 670C300 640 500 470 790 470S1200 660 1500 570" stroke="url(#rg1)" stroke-width="1.4"/>
+          <path class="rib r3" d="M-60 600C240 560 460 360 760 380S1160 600 1500 460" stroke="url(#rg2)" stroke-width="1.6"/>
+          <path class="rib r4" d="M-60 710C320 690 560 520 820 520S1220 700 1500 620" stroke="url(#rg2)" stroke-width="1"/>
+          <path class="rib r5" d="M-60 560C220 520 430 320 740 340S1150 560 1500 420" stroke="url(#rg1)" stroke-width="1"/>
+        </g>
+      </svg>
+      <div class="wrap hero">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">CAMPUS PROPERTY NETWORK</span>
+          <h1 id="page-title">Lost something<br class="hero-break"> on campus?</h1>
+          <svg class="swoosh" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 20C80 6 190 2 296 8" fill="none" stroke="#f5c451" stroke-width="4" stroke-linecap="round"/></svg>
+          <p>Find a missing item or let your campus know what you’ve found.</p>
+          <form class="hero-search glass" id="hero-search" role="search">
+            <span class="search-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <label class="sr-only" for="hero-query">Search items or locations</label>
+            <input id="hero-query" type="search" maxlength="80" placeholder="Search items or locations">
+            <button class="sr-only" type="submit">Search</button>
+          </form>
+          <div class="actions">
+            <button class="primary gold" id="new-report" type="button"><span aria-hidden="true">+</span> Report an item</button>
+            <a class="button ghost" href="#reports" id="hero-browse">Browse items <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual tilt reveal" id="hero-card">
+          <div class="tilt-inner">
+            <div class="slides" role="img" aria-label="Example lost items: a wristwatch, a wireless mouse and a black umbrella"><img class="hero-photo" src="/item-images/wristwatch.jpg" alt=""><img class="hero-photo" src="/item-images/wireless-mouse.jpg" alt=""><img class="hero-photo" src="/item-images/black-umbrella.jpg" alt=""></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="float-chip chip-a glass" aria-hidden="true"><strong id="chip-found">–</strong><span>Open found items</span></div>
+            <div class="float-chip chip-b glass" aria-hidden="true"><strong id="chip-returned">–</strong><span>Returned to owners</span></div>
+            <button class="motion" id="motion-button" type="button" aria-pressed="false">Pause animation</button>
+          </div>
         </div>
       </div>
-      <div class="hero-visual">
-        <img class="hero-photo" src="/hero.webp" alt="Headphones, a folded umbrella and a campus lanyard on a pale green desk">
-        <button class="motion" id="motion-button" type="button" aria-pressed="false">Pause animation</button>
-      </div>
     </section>
-    <section class="wrap"><h2>Recovery analytics</h2><p>Live report and claim totals · Illustrative starting records</p><div id="analytics-chart"></div><div id="advanced-analytics" class="advanced"></div></section><section class="wrap metrics" aria-label="Live statistics" id="metrics"></section><section class="wrap board" id="reports" aria-labelledby="reports-heading">
+    <section class="wrap panel reveal" id="analytics"><span class="eyebrow">LIVE INSIGHTS</span><h2>Recovery analytics</h2><p>Live report and claim totals · Illustrative starting records</p><div id="analytics-chart"></div><div id="advanced-analytics" class="advanced"></div></section><section class="wrap metrics reveal" aria-label="Live statistics" id="metrics"></section><section class="wrap board reveal" id="reports" aria-labelledby="reports-heading">
       <div class="board-heading">
         <div>
-          <h2 id="reports-heading">Item reports</h2>
+          <span class="eyebrow">THE BOARD</span>
+          <h2 id="reports-heading">Recent reports</h2>
           <p id="board-intro">Search by item name, location or description.</p>
         </div>
         <button class="outline compact" type="button" id="board-action">+ Report an item</button>
@@ -72,8 +105,8 @@
       <p id="results-status" class="status" role="status">Loading reports…</p>
       <ul id="results" class="item-list"></ul>
     </section>
-  <section class="wrap help"><h2>Help centre</h2><details><summary>How do I report an item?</summary>Sign in, choose Report an item and add its details and an optional photo.</details><details><summary>How do I claim an item?</summary>Open a found item and provide private ownership evidence. The reporter or administrator reviews it. Approval should follow physical return.</details><details><summary>How are matches suggested?</summary>Open reports of the opposite type are compared by category and shared title words. Always verify ownership yourself.</details></section></main>
-  <section class="wrap help" id="reviews"><h2>Community feedback</h2><div id="review-list"></div><form id="review-form"><label>Rating <select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label>Your review<textarea name="comment" minlength="5" maxlength="500" required></textarea></label><button class="primary" type="submit">Submit review</button><p id="review-status" role="status"></p></form></section><footer class="site-footer"><div class="wrap"><a class="brand" href="#top">Campus Lost &amp; Found</a><span>Campus lost property and recovery</span></div></footer>
+  <section class="wrap help panel reveal"><span class="eyebrow">SUPPORT</span><h2>Help centre</h2><details><summary>How do I report an item?</summary>Sign in, choose Report an item and add its details and an optional photo.</details><details><summary>How do I claim an item?</summary>Open a found item and provide private ownership evidence. The reporter or administrator reviews it. Approval should follow physical return.</details><details><summary>How are matches suggested?</summary>Open reports of the opposite type are compared by category and shared title words. Always verify ownership yourself.</details></section></main>
+  <section class="wrap help panel reveal" id="reviews"><span class="eyebrow">VOICES</span><h2>Community feedback</h2><div id="review-list"></div><form id="review-form"><label>Rating <select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label>Your review<textarea name="comment" minlength="5" maxlength="500" required></textarea></label><button class="primary" type="submit">Submit review</button><p id="review-status" role="status"></p></form></section><footer class="site-footer"><div class="wrap"><a class="brand" href="#top">Campus Lost &amp; Found</a><span>Campus lost property and recovery</span></div></footer>
 
   <dialog id="login-dialog" aria-labelledby="login-heading">
     <div class="dialog-top"><h2 id="login-heading">Student sign-in</h2><button class="close" type="button" data-close aria-label="Close sign-in">×</button></div>

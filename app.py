@@ -21,6 +21,9 @@ ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/hero.webp": ("hero.webp", "image/webp"),
+    "/premium.css": ("premium.css", "text/css; charset=utf-8"),
+    "/premium.js": ("premium.js", "text/javascript; charset=utf-8"),
+    "/hero-library.jpg": ("hero-library.jpg", "image/jpeg"),
 }
 CATEGORIES = ("Accessories", "Bags", "Clothing", "Electronics", "Keys", "Other")
 LOCATIONS = ("Library", "Cafeteria", "Main entrance", "Lecture block", "Sports hall", "Student union", "Car park", "Other")
@@ -216,10 +219,12 @@ def application(environ, start_response):
 
     if method == "GET" and path.startswith("/item-images/"):
         name = path.removeprefix("/item-images/")
-        if name.endswith(".png") and name[:-4].replace("-", "").isalnum():
+        stem, dot, ext = name.rpartition(".")
+        if dot and ext in ("png", "jpg") and stem.replace("-", "").isalnum():
             asset = ROOT / "static" / "item-images" / name
             if asset.is_file():
-                return reply("200 OK", asset.read_bytes(), content_type="image/png")
+                kind = "image/png" if ext == "png" else "image/jpeg"
+                return reply("200 OK", asset.read_bytes(), content_type=kind)
     if method == "GET" and path in ASSETS:
         filename, content_type = ASSETS[path]
         return reply("200 OK", (ROOT / "static" / filename).read_bytes(), content_type=content_type)
